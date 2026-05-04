@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyLearn — Python from Zero to Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    .hero {
+      position: relative; min-height: 86vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 40px 60px; max-width: 860px; margin: 0 auto;
+    }
+    .hero::before {
+      content:''; position:absolute; top:10%; right:-15%;
+      width:560px; height:560px;
+      background: radial-gradient(circle, rgba(45,212,168,0.07) 0%, transparent 65%);
+      pointer-events:none;
+    }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--ff-mono); font-size:12px; color:var(--teal); margin-bottom:26px; }
+    .hero-eyebrow::before { content:''; width:22px; height:1px; background:var(--teal); }
+    .hero-headline { font-family:var(--ff-display); font-size:clamp(46px,7vw,78px); font-weight:700; line-height:1.05; letter-spacing:-0.02em; margin-bottom:26px; }
+    .hero-headline em { font-style:italic; color:var(--teal); }
+    .hero-sub { font-size:18px; color:var(--ink2); max-width:520px; margin-bottom:42px; }
+    .hero-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .hero-note { font-size:13px; color:var(--ink3); margin-top:14px; }
+
+    .ticker { overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:11px 0; background:var(--surface); }
+    .ticker-track { display:flex; width:max-content; animation:ticker 30s linear infinite; }
+    .ticker-item { display:flex; align-items:center; gap:8px; padding:0 36px; font-family:var(--ff-mono); font-size:12px; color:var(--ink3); white-space:nowrap; }
+    .ticker-item span { color:var(--teal); }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--border); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .stat-item { background:var(--bg); padding:32px; text-align:center; }
+    .stat-num-lg { font-family:var(--ff-display); font-size:40px; font-weight:700; line-height:1; margin-bottom:6px; }
+    .stat-lbl { font-size:12px; color:var(--ink2); }
+
+    .section { max-width:1100px; margin:0 auto; padding:90px 40px; }
+    .section-label { font-family:var(--ff-mono); font-size:11px; color:var(--ink3); text-transform:uppercase; letter-spacing:.1em; margin-bottom:18px; }
+    .section-title { font-family:var(--ff-display); font-size:clamp(30px,4vw,46px); font-weight:600; line-height:1.15; letter-spacing:-0.02em; margin-bottom:44px; }
+    .section-title em { font-style:italic; color:var(--teal); }
+
+    .course-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+    .course-card { position:relative; border:1px solid var(--border); border-radius:var(--r-xl); padding:32px; background:var(--surface); transition:border-color .25s,transform .25s; overflow:hidden; cursor:pointer; }
+    .course-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--card-accent); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
+    .course-card:hover { border-color:var(--border2); transform:translateY(-4px); }
+    .course-card:hover::before { transform:scaleX(1); }
+    .course-card.beginner    { --card-accent:var(--teal); }
+    .course-card.intermediate { --card-accent:var(--amber); }
+    .course-card.advanced    { --card-accent:var(--coral); }
+    .card-badge { display:inline-block; padding:3px 11px; border-radius:99px; font-size:11px; font-weight:500; margin-bottom:18px; font-family:var(--ff-mono); }
+    .beginner   .card-badge { background:var(--teal-dim);  color:var(--teal); }
+    .intermediate .card-badge { background:var(--amber-dim); color:var(--amber); }
+    .advanced   .card-badge { background:var(--coral-dim); color:var(--coral); }
+    .card-title { font-family:var(--ff-display); font-size:24px; font-weight:600; margin-bottom:10px; }
+    .card-desc  { font-size:13.5px; color:var(--ink2); margin-bottom:24px; line-height:1.65; }
+    .card-topics { list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:28px; }
+    .card-topics li { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink2); }
+    .card-topics li::before { content:''; width:4px; height:4px; border-radius:50%; background:currentColor; opacity:.5; flex-shrink:0; }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:22px; border-top:1px solid var(--border); }
+    .card-meta { font-size:11px; color:var(--ink3); font-family:var(--ff-mono); }
+    .card-link { font-size:13px; font-weight:500; display:flex; align-items:center; gap:5px; transition:gap .2s; }
+    .beginner   .card-link { color:var(--teal); }
+    .intermediate .card-link { color:var(--amber); }
+    .advanced   .card-link { color:var(--coral); }
+    .course-card:hover .card-link { gap:9px; }
+
+    .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:var(--r-xl); overflow:hidden; }
+    .feature-item { background:var(--surface); padding:32px 28px; transition:background .2s; }
+    .feature-item:hover { background:var(--surface2); }
+    .feature-icon { width:38px; height:38px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:16px; margin-bottom:18px; }
+    .feature-icon.teal   { background:var(--teal-dim);   color:var(--teal); }
+    .feature-icon.amber  { background:var(--amber-dim);  color:var(--amber); }
+    .feature-icon.coral  { background:var(--coral-dim);  color:var(--coral); }
+    .feature-icon.purple { background:var(--purple-dim); color:var(--purple); }
+    .feature-title { font-family:var(--ff-display); font-size:17px; font-weight:600; margin-bottom:7px; }
+    .feature-desc  { font-size:13px; color:var(--ink2); line-height:1.6; }
+
+    .code-preview { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); overflow:hidden; }
+    .code-bar { display:flex; align-items:center; gap:7px; padding:12px 18px; border-bottom:1px solid var(--border); }
+    .code-filename { margin-left:7px; font-family:var(--ff-mono); font-size:12px; color:var(--ink3); }
+    .code-body { padding:24px 28px; font-family:var(--ff-mono); font-size:13.5px; line-height:1.9; overflow-x:auto; }
+
+    .cta-section { text-align:center; padding:90px 40px; position:relative; }
+    .cta-section::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:700px; height:400px; background:radial-gradient(ellipse,rgba(45,212,168,.05) 0%,transparent 70%); pointer-events:none; }
+    .cta-title { font-family:var(--ff-display); font-size:clamp(34px,5vw,58px); font-weight:700; letter-spacing:-0.02em; margin-bottom:18px; }
+    .cta-sub   { font-size:16px; color:var(--ink2); margin-bottom:40px; }
+
+    footer { border-top:1px solid var(--border); padding:36px 40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+    .footer-brand { font-family:var(--ff-display); font-size:16px; font-weight:700; }
+    .footer-brand span { color:var(--teal); }
+    .footer-links { display:flex; gap:22px; list-style:none; }
+    .footer-links a { font-size:13px; color:var(--ink3); transition:color .2s; }
+    .footer-links a:hover { color:var(--ink2); }
+    .footer-copy { font-size:12px; color:var(--ink3); }
+
+    .progress-strip { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:16px 40px; display:none; }
+    .progress-strip.visible { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+    .ps-label { font-size:13px; color:var(--ink2); }
+    .ps-stat  { font-family:var(--ff-mono); font-size:13px; color:var(--teal); }
+
+    @media(max-width:768px){
+      .hero{padding:56px 20px 40px;min-height:auto}
+      .section{padding:56px 20px}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      footer{flex-direction:column;align-items:flex-start;padding:24px 20px}
+      .progress-strip{padding:14px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Py<span>Learn</span></a>
+  <ul class="nav-links">
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="#features">Features</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <a href="courses.html" class="btn btn-ghost" style="display:none" id="navCurriculumBtn">Curriculum</a>
+    <div id="navAuthArea" style="display:flex;gap:8px;align-items:center"></div>
+  </div>
+</nav>
+
+<!-- Personal progress strip -->
+<div class="progress-strip" id="progressStrip">
+  <span class="ps-label">Your progress:</span>
+  <span class="ps-stat" id="statCompleted">0</span><span class="ps-label"> lessons done</span>
+  <span class="ps-stat" id="statStreak">0</span><span class="ps-label"> day streak</span>
+  <span class="ps-stat" id="statOverall">0%</span><span class="ps-label"> overall</span>
+  <a id="resumeBtn2" href="lesson.html" class="btn btn-primary btn-sm" style="margin-left:auto">Resume →</a>
+</div>
+
+<section class="hero">
+  <div class="hero-eyebrow fade-up fade-up-1">Python from zero to production</div>
+  <h1 class="hero-headline fade-up fade-up-2">Learn Python<br>the <em>right</em> way.</h1>
+  <p class="hero-sub fade-up fade-up-3">
+    Structured curriculum. Live code editor. 45 lessons across three levels —
+    no setup, no confusion. Just Python.
+  </p>
+  <div class="hero-actions fade-up fade-up-4">
+    <a id="resumeBtn" href="lesson.html?id=b01" class="btn btn-primary btn-lg">Start learning free →</a>
+    <a href="courses.html" class="btn btn-ghost btn-lg">View all 45 lessons</a>
+  </div>
+  <p class="hero-note fade-up fade-up-4">Free forever. No account required.</p>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item"><span>01</span> Variables &amp; Types</span>
+    <span class="ticker-item"><span>02</span> Functions &amp; Scope</span>
+    <span class="ticker-item"><span>03</span> OOP &amp; Classes</span>
+    <span class="ticker-item"><span>04</span> Decorators</span>
+    <span class="ticker-item"><span>05</span> Async / Await</span>
+    <span class="ticker-item"><span>06</span> Testing with pytest</span>
+    <span class="ticker-item"><span>07</span> Concurrency &amp; GIL</span>
+    <span class="ticker-item"><span>08</span> Design Patterns</span>
+    <span class="ticker-item"><span>09</span> Algorithms &amp; Big O</span>
+    <span class="ticker-item"><span>10</span> Packaging &amp; PyPI</span>
+    <span class="ticker-item"><span>01</span> Variables &amp; Types</span>
+    <span class="ticker-item"><span>02</span> Functions &amp; Scope</span>
+    <span class="ticker-item"><span>03</span> OOP &amp; Classes</span>
+    <span class="ticker-item"><span>04</span> Decorators</span>
+    <span class="ticker-item"><span>05</span> Async / Await</span>
+    <span class="ticker-item"><span>06</span> Testing with pytest</span>
+    <span class="ticker-item"><span>07</span> Concurrency &amp; GIL</span>
+    <span class="ticker-item"><span>08</span> Design Patterns</span>
+    <span class="ticker-item"><span>09</span> Algorithms &amp; Big O</span>
+    <span class="ticker-item"><span>10</span> Packaging &amp; PyPI</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat-item"><div class="stat-num-lg">45</div><div class="stat-lbl">Lessons in 3 levels</div></div>
+  <div class="stat-item"><div class="stat-num-lg">0</div><div class="stat-lbl">Setup required</div></div>
+  <div class="stat-item"><div class="stat-num-lg">3</div><div class="stat-lbl">Quizzes per lesson</div></div>
+  <div class="stat-item"><div class="stat-num-lg">∞</div><div class="stat-lbl">Quiz retries allowed</div></div>
+</div>
+
+<section class="section">
+  <div class="section-label">// curriculum</div>
+  <h2 class="section-title">Three levels.<br><em>One clear path.</em></h2>
+  <div class="course-grid">
+    <div class="course-card beginner" onclick="location='courses.html#beginner'">
+      <div class="card-badge">Beginner</div>
+      <div class="card-title">Python Foundations</div>
+      <p class="card-desc">Start from zero. Learn the syntax, structures, and thinking patterns every Python developer uses daily.</p>
+      <ul class="card-topics">
+        <li>Variables, types, operators</li><li>Lists, tuples, dicts, sets</li>
+        <li>Loops, conditionals, functions</li><li>File I/O and error handling</li>
+        <li>Modules and the stdlib</li>
+      </ul>
+      <div class="card-footer"><span class="card-meta">15 lessons · ~12 hrs</span><a href="courses.html#beginner" class="card-link">Start here →</a></div>
+    </div>
+    <div class="course-card intermediate" onclick="location='courses.html#intermediate'">
+      <div class="card-badge">Intermediate</div>
+      <div class="card-title">Python in Depth</div>
+      <p class="card-desc">Push beyond the basics. Write cleaner, faster, more Pythonic code with tools senior engineers rely on.</p>
+      <ul class="card-topics">
+        <li>Comprehensions and generators</li><li>Decorators and OOP</li>
+        <li>Type hints and testing</li><li>Recursion and memoization</li>
+        <li>JSON, CSV, regex</li>
+      </ul>
+      <div class="card-footer"><span class="card-meta">15 lessons · ~15 hrs</span><a href="courses.html#intermediate" class="card-link">Continue →</a></div>
+    </div>
+    <div class="course-card advanced" onclick="location='courses.html#advanced'">
+      <div class="card-badge">Advanced</div>
+      <div class="card-title">Production Python</div>
+      <p class="card-desc">Go deep. Concurrency, internals, performance, packaging — what separates good Python from great.</p>
+      <ul class="card-topics">
+        <li>Async/await and threading</li><li>Metaclasses and descriptors</li>
+        <li>Algorithms and data structures</li><li>Profiling and optimisation</li>
+        <li>Packaging and publishing</li>
+      </ul>
+      <div class="card-footer"><span class="card-meta">15 lessons · ~20 hrs</span><a href="courses.html#advanced" class="card-link">Explore →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" style="padding-top:0">
+  <div class="section-label">// features</div>
+  <h2 class="section-title">Built for<br><em>learning</em>, not browsing.</h2>
+  <div class="features">
+    <div class="feature-item"><div class="feature-icon teal">⌨</div><div class="feature-title">Live code editor</div><p class="feature-desc">Write and run Python in the browser. No installs, no terminal.</p></div>
+    <div class="feature-item"><div class="feature-icon amber">✓</div><div class="feature-title">Quiz after every lesson</div><p class="feature-desc">3 MCQs per lesson with instant feedback. Get a score, see what you missed.</p></div>
+    <div class="feature-item"><div class="feature-icon coral">◎</div><div class="feature-title">Progress tracking</div><p class="feature-desc">Saves automatically. Come back tomorrow and pick up where you left off.</p></div>
+    <div class="feature-item"><div class="feature-icon purple">→</div><div class="feature-title">Structured path</div><p class="feature-desc">45 lessons in deliberate order. Each level unlocks after the previous.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="section-label">// what you'll write</div>
+  <h2 class="section-title">Real Python.<br><em>No toy examples.</em></h2>
+  <div class="code-preview">
+    <div class="code-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-filename">intermediate / lesson_03_decorators.py</span></div>
+    <div class="code-body">
+      <span class="c-keyword">import</span> functools, time<br><br>
+      <span class="c-keyword">def</span> <span class="c-fn">timer</span>(func):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;@functools.wraps(func)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-keyword">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start = time.perf_counter()<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = func(*args, **kwargs)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-fn">print</span>(<span class="c-string">f"</span>{func.__name__}<span class="c-string"> ran in </span>{time.perf_counter()-start:.4f}<span class="c-string">s"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-keyword">return</span> result<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-keyword">return</span> wrapper<br><br>
+      @timer<br>
+      <span class="c-keyword">def</span> <span class="c-fn">slow_sum</span>(n): <span class="c-keyword">return</span> <span class="c-fn">sum</span>(<span class="c-fn">range</span>(n))<br><br>
+      <span class="c-fn">slow_sum</span>(<span class="c-num">10_000_000</span>)  <span class="c-comment"># slow_sum ran in 0.2341s</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <p class="section-label">// get started</p>
+  <h2 class="cta-title">Your first lesson<br>is waiting.</h2>
+  <p class="cta-sub">Free. No account required to begin.</p>
+  <a id="ctaBtn" href="lesson.html?id=b01" class="btn btn-primary btn-lg">Open Lesson 1 →</a>
+</section>
+
+<footer>
+  <div class="footer-brand">Py<span>Learn</span></div>
+  <ul class="footer-links">
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="lesson.html?id=b01">Start learning</a></li>
+    <li><a href="#">GitHub</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 PyLearn. Open source.</span>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Apply theme immediately to prevent flash
+  (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('pylearn_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')); })();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    bootIndex();
+    if (totalCompleted() > 0) {
+      document.getElementById('progressStrip').classList.add('visible');
+      const id = resumeLesson();
+      const btn = document.getElementById('resumeBtn2');
+      if (btn) btn.href = `lesson.html?id=${id}`;
+    }
+    // Smooth theme toggle
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.add('theme-transitioning');
+        setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 300);
+      });
+    });
+    // Scroll reveal for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.course-card, .feature-item, .code-preview').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — PyLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    .page-header { padding:72px 40px 52px; max-width:900px; margin:0 auto; }
+    .page-eyebrow { font-family:var(--ff-mono); font-size:12px; color:var(--teal); margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+    .page-eyebrow::before { content:''; width:22px; height:1px; background:var(--teal); }
+    .page-title { font-family:var(--ff-display); font-size:clamp(38px,6vw,62px); font-weight:700; line-height:1.05; letter-spacing:-0.02em; margin-bottom:18px; }
+    .page-title em { font-style:italic; color:var(--teal); }
+    .page-sub { font-size:16px; color:var(--ink2); max-width:500px; }
+
+    .level-section { display:none; max-width:1100px; margin:0 auto; padding:52px 40px 80px; }
+    .level-section.active { display:block; }
+
+    .level-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; gap:20px; flex-wrap:wrap; }
+    .level-title { font-family:var(--ff-display); font-size:34px; font-weight:600; margin-bottom:8px; letter-spacing:-0.02em; }
+    .level-desc { font-size:14px; color:var(--ink2); max-width:440px; }
+    .level-meta { text-align:right; flex-shrink:0; }
+    .level-badge { display:inline-block; padding:5px 14px; border-radius:99px; font-family:var(--ff-mono); font-size:11px; font-weight:500; margin-bottom:6px; }
+    .beginner-badge    { background:var(--teal-dim);  color:var(--teal); }
+    .intermediate-badge { background:var(--amber-dim); color:var(--amber); }
+    .advanced-badge    { background:var(--coral-dim); color:var(--coral); }
+    .level-stats { font-size:12px; color:var(--ink3); font-family:var(--ff-mono); }
+
+    .lesson-list { display:flex; flex-direction:column; gap:2px; }
+
+    @media(max-width:768px){
+      .page-header{padding:44px 20px 36px}
+      .level-section{padding:36px 20px 60px}
+      .level-header{gap:14px}
+      .level-meta{text-align:left}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Py<span>Learn</span></a>
+  <ul class="nav-links">
+    <li><a href="courses.html" class="active">Courses</a></li>
+    <li><a href="index.html">Home</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <a id="resumeBtn" href="lesson.html?id=b01" class="btn btn-primary btn-sm">Continue →</a>
+    <div id="navAuthArea" style="display:flex;gap:8px;align-items:center"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow">courses</div>
+  <h1 class="page-title">Pick your level.<br><em>Start today.</em></h1>
+  <p class="page-sub">All three paths are included. Complete Beginner to unlock Intermediate, then Advanced.</p>
+</div>
+
+<!-- Level tabs -->
+<div class="level-tabs">
+  <button class="level-tab active" data-level="beginner"    onclick="switchLevel('beginner')">   <span class="tab-dot"></span> Beginner</button>
+  <button class="level-tab"        data-level="intermediate" onclick="switchLevel('intermediate')"><span class="tab-dot"></span> Intermediate</button>
+  <button class="level-tab"        data-level="advanced"    onclick="switchLevel('advanced')">    <span class="tab-dot"></span> Advanced</button>
+</div>
+
+<!-- ── Beginner ──────────────────────────────────────── -->
+<div id="beginner" class="level-section beginner active">
+  <div class="level-header">
+    <div>
+      <span class="level-badge beginner-badge">Beginner</span>
+      <h2 class="level-title">Python Foundations</h2>
+      <p class="level-desc">No experience required. Variables to file I/O — the complete foundation every Python developer needs.</p>
+    </div>
+    <div class="level-meta">
+      <div class="level-badge beginner-badge" id="progress-label-beginner">0 / 15 done</div>
+      <div class="level-stats">~12 hours · 15 lessons</div>
+    </div>
+  </div>
+  <div class="level-progress-bar"><div class="level-progress-fill beginner-fill" id="progress-fill-beginner" style="width:0%"></div></div>
+  <div class="lesson-list" id="list-beginner"></div>
+</div>
+
+<!-- ── Intermediate ──────────────────────────────────── -->
+<div id="intermediate" class="level-section intermediate">
+  <div class="level-header">
+    <div>
+      <span class="level-badge intermediate-badge">Intermediate</span>
+      <h2 class="level-title">Python in Depth</h2>
+      <p class="level-desc">Write cleaner, faster, more Pythonic code. OOP, decorators, testing, and beyond.</p>
+    </div>
+    <div class="level-meta">
+      <div class="level-badge intermediate-badge" id="progress-label-intermediate">0 / 15 done</div>
+      <div class="level-stats">~15 hours · 15 lessons</div>
+    </div>
+  </div>
+  <div id="lock-msg-intermediate" class="lock-overlay" style="display:none">
+    <span class="lock-overlay-icon">🔒</span>
+    <span>Complete all 15 Beginner lessons to unlock Intermediate.</span>
+  </div>
+  <div class="level-progress-bar"><div class="level-progress-fill intermediate-fill" id="progress-fill-intermediate" style="width:0%"></div></div>
+  <div class="lesson-list" id="list-intermediate"></div>
+</div>
+
+<!-- ── Advanced ──────────────────────────────────────── -->
+<div id="advanced" class="level-section advanced">
+  <div class="level-header">
+    <div>
+      <span class="level-badge advanced-badge">Advanced</span>
+      <h2 class="level-title">Production Python</h2>
+      <p class="level-desc">Concurrency, internals, algorithms, packaging — the knowledge that separates good from great.</p>
+    </div>
+    <div class="level-meta">
+      <div class="level-badge advanced-badge" id="progress-label-advanced">0 / 15 done</div>
+      <div class="level-stats">~20 hours · 15 lessons</div>
+    </div>
+  </div>
+  <div id="lock-msg-advanced" class="lock-overlay" style="display:none">
+    <span class="lock-overlay-icon">🔒</span>
+    <span>Complete all 15 Intermediate lessons to unlock Advanced.</span>
+  </div>
+  <div class="level-progress-bar"><div class="level-progress-fill advanced-fill" id="progress-fill-advanced" style="width:0%"></div></div>
+  <div class="lesson-list" id="list-advanced"></div>
+</div>
+
+<script>
+  // Prevent theme flash
+  (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('pylearn_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')); })();
+</script>
+<script src="data/curriculum.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* ── Render all lesson rows from curriculum data ───── */
+  function renderLessonLists() {
+    ['beginner', 'intermediate', 'advanced'].forEach(level => {
+      const container = document.getElementById(`list-${level}`);
+      if (!container) return;
+
+      // Group lessons by module (every 5 lessons = one module for grouping UI)
+      const lessons = CURRICULUM[level];
+      let html = '';
+      let lastModule = '';
+
+      lessons.forEach(lesson => {
+        // Module label: derive from lesson subtitle patterns
+        const moduleNum = Math.ceil(lesson.num / 5);
+        const moduleKey = `${level}-m${moduleNum}`;
+        const moduleLabels = {
+          'beginner-m1': 'Module 1 — Syntax &amp; Types',
+          'beginner-m2': 'Module 2 — Control Flow',
+          'beginner-m3': 'Module 3 — Functions &amp; Modules',
+          'intermediate-m1': 'Module 1 — Functional Style',
+          'intermediate-m2': 'Module 2 — OOP',
+          'intermediate-m3': 'Module 3 — Quality &amp; Testing',
+          'advanced-m1': 'Module 1 — Concurrency',
+          'advanced-m2': 'Module 2 — Internals',
+          'advanced-m3': 'Module 3 — Architecture &amp; Shipping',
+        };
+
+        if (moduleKey !== lastModule) {
+          lastModule = moduleKey;
+          html += `<div class="module-label">${moduleLabels[moduleKey] || 'Module'}</div>`;
+        }
+
+        // Status — will be updated by bootCourses()
+        const numStr = String(lesson.num).padStart(2, '0');
+        html += `
+          <a href="lesson.html?id=${lesson.id}" class="lesson-row" id="row-${lesson.id}">
+            <div class="lesson-status status-todo">${lesson.num}</div>
+            <div class="lesson-num">${numStr}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${lesson.title}</div>
+              <div class="lesson-sub">${lesson.subtitle}</div>
+            </div>
+            <div class="lesson-meta">
+              <span class="lesson-score"></span>
+              <span class="lesson-tag">${lesson.duration} min</span>
+              <span class="lesson-arrow">↗</span>
+            </div>
+          </a>`;
+      });
+
+      container.innerHTML = html;
+    });
+  }
+
+  /* ── Tab switch ───────────────────────────────────── */
+  function switchLevel(level) {
+    document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.level-section').forEach(s => s.classList.remove('active'));
+    document.querySelector(`.level-tab[data-level="${level}"]`).classList.add('active');
+    document.getElementById(level).classList.add('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderLessonLists();
+    bootCourses();
+    const id = resumeLesson();
+    const btn = document.getElementById('resumeBtn');
+    if (btn) btn.href = `lesson.html?id=${id}`;
+    const hash = window.location.hash.replace('#', '');
+    if (['beginner','intermediate','advanced'].includes(hash)) switchLevel(hash);
+    // Smooth theme toggle
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.add('theme-transitioning');
+        setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 300);
+      });
+    });
+  });
+</script>
+</body>
+</html>

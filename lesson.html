@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson — PyLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    /* ── Lesson page layout ──────────────────────────── */
+    .layout { display:flex; min-height:calc(100vh - 56px); }
+
+    /* ── Navbar additions ────────────────────────────── */
+    .nav-breadcrumb { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink3); overflow:hidden; flex:1; min-width:0; }
+    .nav-breadcrumb a { color:var(--ink2); transition:color .2s; white-space:nowrap; }
+    .nav-breadcrumb a:hover { color:var(--ink); }
+    .nav-sep { opacity:.4; flex-shrink:0; }
+    .nav-crumb-title { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nav-progress { display:flex; align-items:center; gap:9px; font-size:12px; color:var(--ink3); flex-shrink:0; }
+    .progress-mini { width:72px; height:3px; background:var(--surface2); border-radius:2px; overflow:hidden; }
+    .progress-mini-fill { height:100%; background:var(--teal); border-radius:2px; transition:width .4s; width:0%; }
+
+    /* ── Main content ────────────────────────────────── */
+    .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+
+    .lesson-content { padding:48px 52px; max-width:740px; }
+    .lesson-eyebrow { display:flex; align-items:center; gap:11px; margin-bottom:22px; }
+    .lesson-badge { display:inline-block; padding:3px 10px; border-radius:99px; font-family:var(--ff-mono); font-size:11px; background:var(--teal-dim); color:var(--teal); }
+    .lesson-badge.intermediate { background:var(--amber-dim); color:var(--amber); }
+    .lesson-badge.advanced     { background:var(--coral-dim); color:var(--coral); }
+    .lesson-num-lbl { font-family:var(--ff-mono); font-size:12px; color:var(--ink3); }
+    .lesson-title { font-family:var(--ff-display); font-size:clamp(26px,3vw,38px); font-weight:700; line-height:1.1; letter-spacing:-0.02em; margin-bottom:18px; }
+    .lesson-title em { font-style:italic; color:var(--teal); }
+    .lesson-intro { font-size:15.5px; color:var(--ink2); margin-bottom:36px; padding-bottom:36px; border-bottom:1px solid var(--border); line-height:1.75; }
+
+    /* ── Editor section ──────────────────────────────── */
+    .editor-section { border-top:1px solid var(--border); padding:0 52px; max-width:740px; }
+    .editor-header { display:flex; align-items:center; justify-content:space-between; padding:26px 0 14px; }
+    .editor-title { font-family:var(--ff-display); font-size:18px; font-weight:600; }
+    .editor-hint  { font-size:13px; color:var(--ink3); }
+
+    /* ── Quiz section ────────────────────────────────── */
+    .quiz-section { max-width:740px; padding:0 52px 80px; }
+    .quiz-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; padding-top:10px; }
+    .quiz-title  { font-family:var(--ff-display); font-size:22px; font-weight:600; }
+    .quiz-count  { font-family:var(--ff-mono); font-size:12px; color:var(--ink3); }
+    .quiz-empty  { font-size:14px; color:var(--ink3); font-style:italic; }
+    .quiz-actions { display:flex; align-items:center; justify-content:space-between; margin-top:28px; padding-top:24px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+
+    /* ── Bottom nav bar ──────────────────────────────── */
+    .bottom-nav { display:flex; align-items:center; justify-content:space-between; padding:16px 52px; border-top:1px solid var(--border); background:var(--surface); position:sticky; bottom:0; gap:12px; flex-wrap:wrap; }
+    .bottom-nav-info { font-size:12px; color:var(--ink3); font-family:var(--ff-mono); }
+
+    @media(max-width:900px){ .sidebar{display:none} }
+    @media(max-width:600px){
+      .lesson-content,.editor-section,.quiz-section{padding-left:18px;padding-right:18px}
+      .bottom-nav{padding:12px 18px}
+      .nav-breadcrumb{display:none}
+      .nav-progress{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ───────────────────────────────────────── -->
+<nav>
+  <a href="index.html" class="nav-logo">Py<span>Learn</span></a>
+  <div class="nav-breadcrumb">
+    <a href="courses.html" id="navLevel">Beginner</a>
+    <span class="nav-sep">/</span>
+    <span id="navLessonNum">Lesson 1</span>
+    <span class="nav-sep">/</span>
+    <span class="nav-crumb-title" id="navTitle">—</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-progress">
+      <div class="progress-mini"><div class="progress-mini-fill" id="navProgressFill"></div></div>
+      <span id="navProgressPct">0%</span>
+    </div>
+    <a href="courses.html" class="btn btn-ghost btn-sm">All lessons</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+    <div id="navAuthArea" style="display:flex;gap:8px;align-items:center"></div>
+  </div>
+</nav>
+
+<!-- ── Layout ───────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- ── Sidebar ────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div id="sidebarList"></div>
+    <div class="sidebar-footer">
+      <div class="sidebar-progress-label">
+        <span>Overall</span>
+        <span id="sidebarOverallPct" style="color:var(--teal)">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="sidebarProgressFill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Lesson content -->
+    <div class="lesson-content">
+      <div class="lesson-eyebrow">
+        <span class="lesson-badge" id="lessonBadge">Beginner</span>
+        <span class="lesson-num-lbl" id="lessonNumLabel">Lesson 01 of 15</span>
+      </div>
+      <h1 class="lesson-title" id="lessonTitle">—</h1>
+      <div class="lesson-body" id="lessonBody"></div>
+    </div>
+
+    <!-- Editor -->
+    <div class="editor-section">
+      <div class="editor-header">
+        <div>
+          <h2 class="editor-title">Try it yourself</h2>
+          <p class="editor-hint">Edit the code below and hit Run.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="resetEditor()">Reset</button>
+      </div>
+
+      <div class="editor-wrap">
+        <div class="editor-topbar">
+          <div class="editor-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+          <span class="editor-filename" id="editorFilename">exercise.py</span>
+          <button class="run-btn" id="runBtn" onclick="runCode()">
+            <span class="run-icon">▶</span> Run
+          </button>
+        </div>
+        <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+
+      <div class="output-panel">
+        <div class="output-header">
+          <span class="output-label">Output</span>
+          <span class="output-status idle" id="outputStatus">idle</span>
+        </div>
+        <div class="output-body" id="outputBody">
+          <span class="output-placeholder">Run your code to see output here.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz-section">
+      <div class="quiz-header">
+        <h2 class="quiz-title">Lesson quiz</h2>
+        <span class="quiz-count" id="quizCount">0 / 3 answered</span>
+      </div>
+      <div id="quizContainer"></div>
+      <div class="quiz-actions">
+        <a id="prevBtn" href="courses.html" class="btn btn-ghost">← Previous</a>
+        <button id="nextBtn" class="btn btn-primary" disabled onclick="handleNextClick()">
+          Answer all questions to continue
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <a id="prevBtn2" href="courses.html" class="btn btn-ghost">← Back</a>
+      <span class="bottom-nav-info" id="bottomNavInfo">Lesson 1 / 45</span>
+      <a id="bottomNextBtn" href="courses.html" class="btn btn-primary">Next →</a>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Scripts (order matters) ──────────────────────── -->
+<script>
+  // Prevent theme flash before CSS loads
+  (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('pylearn_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')); })();
+</script>
+<script src="data/curriculum.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    bootLesson();
+    wireBottomNavInfo();
+  });
+
+  /** Update the "Lesson X / 45" label */
+  function wireBottomNavInfo() {
+    const id  = getLessonIdFromURL();
+    const all = allLessons();
+    const idx = all.findIndex(l => l.id === id);
+    const el  = document.getElementById('bottomNavInfo');
+    if (el && idx >= 0) el.textContent = `Lesson ${idx + 1} / ${all.length}`;
+  }
+
+  /** "Complete & continue" button — scroll to next lesson or navigate */
+  function handleNextClick() {
+    const id   = getLessonIdFromURL();
+    const next = nextLesson(id);
+    if (next) {
+      window.location.href = `lesson.html?id=${next.id}`;
+    } else {
+      window.location.href = 'courses.html';
+    }
+  }
+
+  /** Update badge class based on level */
+  document.addEventListener('DOMContentLoaded', () => {
+    const id  = getLessonIdFromURL();
+    const lesson = getLessonById(id);
+    if (lesson) {
+      const badge = document.getElementById('lessonBadge');
+      if (badge) badge.className = `lesson-badge ${lesson.level}`;
+      document.title = `${lesson.title} — PyLearn`;
+      const fn = document.getElementById('editorFilename');
+      if (fn) fn.textContent = `${lesson.level[0]}${String(lesson.num).padStart(2,'0')}_exercise.py`;
+    }
+    // Smooth theme transition
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.add('theme-transitioning');
+        setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 300);
+      });
+    });
+  });
+</script>
+</body>
+</html>
