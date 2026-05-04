@@ -722,7 +722,7 @@ print(f"Ratio: {ratio:.1%}")    # percentage
 
 # Alignment
 for item, price in [("Apple", 1.2), ("Banana", 0.5), ("Cherry", 3.99)]:
-    print(f"{item:<10} ${price:>6.2f}")`,
+    print(f"{item:<10} \${price:>6.2f}")`,
       solution: ['1 | 2 | 3', 'Pi: 3.14', 'Formatted: 1,234,567', 'Apple      $  1.20'],
       quiz: [
         { question: 'What type does input() always return?', options: ['int', 'float', 'str', 'The type depends on what the user types'], correct: 2, explanation: 'input() always returns a string. If you need a number, you must convert: int(input("Enter number: ")).' },
@@ -1093,14 +1093,14 @@ for chunk in read_in_chunks(data):
         return round(interest, 2)
 
     def __str__(self):
-        return f"Account({self.owner}: ${self.balance:.2f})"
+        return f"Account({self.owner}: \${self.balance:.2f})"
 
 acc = BankAccount("Alice", 1000)
 acc.deposit(500).deposit(200)  # method chaining
 acc.withdraw(100)
 interest = acc.apply_interest()
 print(acc)
-print(f"Interest earned: ${interest}")
+print(f"Interest earned: \${interest}")
 print(f"Transactions: {acc.transactions}")`,
       solution: ['Account(Alice: $1712.00)', 'Interest earned: $', 'Transactions: ['],
       quiz: [
